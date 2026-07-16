@@ -9,7 +9,22 @@ const PortalMenuList = db.PortalMenuList
 
 const addPortalMenu = async (req, res) => {
     const portal = {
-        Route: req.originalUrl,
+        ParentGuid: req.body.ParentGuid != undefined ? req.body.ParentGuid : null,
+        Icon: req.body.Icon,
+        MenuType: req.body.MenuType,
+        Sequence: req.body.Sequence,
+        Name: req.body.Name,
+        Description: req.body.Description != undefined ? req.body.Description : null,
+        HtmlContent: req.body.HtmlContent,
+        JsContent: req.body.JsContent,
+        CssContent: req.body.CssContent,
+        MdContent: req.body.MdContent,
+        AccessRoleWrite: req.body.AccessRoleWrite,
+        AccessUserWrite: req.body.AccessUserWrite,
+        AccessRoleRead: req.body.AccessRoleRead,
+        AccessUserRead: req.body.AccessUserRead,
+        Active: req.body.Active,
+        UserId: 1,
         ErrorMessage: req.body.ErrorMessage
     }
     const portalMenu = await PortalMenuList.create(portal)

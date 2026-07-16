@@ -49,5 +49,10 @@ module.exports = swaggerOptions = {
         './routes/EmailerAuthRoute.js',
         './routes/EmailerUnAuthRoute.js',
 
+        './routes/MixedEnumAuthRoute.js',
+        './routes/MixedEnumUnAuthRoute.js',
+
+        './routes/MonacoSuggestionAuthRoute.js',
+        './routes/MonacoSuggestionUnAuthRoute.js',
     ]
 }

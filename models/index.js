@@ -41,12 +41,15 @@ const db = {};
 db.Sequelize = sequelize;
 db.sequelize = sequelize;
 
+
+//WARNING WRITE require lowerCase file name
 db.UserList = require('./userlist')(sequelize, DataTypes);
 db.RoleList = require('./rolelist')(sequelize, DataTypes);
 db.ErrorList = require('./errorlist')(sequelize, DataTypes);
 db.PortalMenuList = require('./portalmenulist')(sequelize, DataTypes);
 db.EmailerList = require('./emailerlist')(sequelize, DataTypes);
-
+db.MixedEnumList = require('./mixedenumlist')(sequelize, DataTypes);
+db.MonacoSuggestionList = require('./monacosuggestionlist')(sequelize, DataTypes);
 
 
 //Migration 

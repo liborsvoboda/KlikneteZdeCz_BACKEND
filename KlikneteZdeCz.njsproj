@@ -33,6 +33,8 @@
     <Content Include="config\DatabaseScript.sql" />
     <Content Include="config\swagger.js" />
     <Content Include="controllers\EmailerController.js" />
+    <Content Include="controllers\MonacoSuggestionController.js" />
+    <Content Include="controllers\MixedEnumController.js" />
     <Content Include="controllers\PortalMenuController.js" />
     <Content Include="controllers\RoleController.js" />
     <Content Include="controllers\ErrorController.js" />
@@ -42,12 +44,18 @@
     <Content Include="helper\common.js" />
     <Content Include="middleware\authMiddleware.js" />
     <Content Include="models\emailerlist.js" />
+    <Content Include="models\monacosuggestionlist.js" />
+    <Content Include="models\mixedenumlist.js" />
     <Content Include="models\rolelist.js" />
     <Content Include="models\errorlist.js" />
     <Content Include="models\portalmenulist.js" />
     <Content Include="PSCP.EXE" />
     <Content Include="routes\EmailerAuthRoute.js" />
     <Content Include="routes\EmailerUnAuthRoute.js" />
+    <Content Include="routes\MonacoSuggestionAuthRoute.js" />
+    <Content Include="routes\MonacoSuggestionUnAuthRoute.js" />
+    <Content Include="routes\MixedEnumUnAuthRoute.js" />
+    <Content Include="routes\MixedEnumAuthRoute.js" />
     <Content Include="routes\ErrorAuthRoute.js" />
     <Content Include="routes\PortalMenuAuthRoute.js" />
     <Content Include="routes\PortalMenuUnAuthRoute.js" />

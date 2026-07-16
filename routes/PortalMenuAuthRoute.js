@@ -41,9 +41,9 @@ const router = require('express').Router();
  *                              type: string
  *                          CssContent:
  *                              type: string
- *                          AllowedRoles:
+ *                          AccessRoleWrite:
  *                              type: string
- *                          AllowedUsers:
+ *                          AccessRoleRead:
  *                              type: string
  *                          UserId:
  *                              type: int

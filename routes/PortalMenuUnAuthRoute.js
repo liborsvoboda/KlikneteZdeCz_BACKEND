@@ -32,7 +32,7 @@ router.get('/getPortalMenu', portalMenuController.getPortalMenu)
  *          - in: query
  *            name: Guid
  *            schema:
- *              type: integer
+ *              type: string
  *              required: true
  *     content: application/json
  *     responses:

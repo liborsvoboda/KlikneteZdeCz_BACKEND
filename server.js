@@ -32,6 +32,11 @@ const portalMenuAuthRouter = require('./routes/PortalMenuAuthRoute.js');
 const portalMenuUnAuthRouter = require('./routes/PortalMenuUnAuthRoute.js');
 const emailerUnAuthRouter = require('./routes/EmailerUnAuthRoute.js');
 const emailerAuthRouter = require('./routes/EmailerAuthRoute.js');
+const mixedEnumUnAuthRouter = require('./routes/MixedEnumUnAuthRoute.js');
+const mixedEnumAuthRouter = require('./routes/MixedEnumAuthRoute.js');
+const monacoSuggestionUnAuthRouter = require('./routes/MonacoSuggestionUnAuthRoute.js');
+const monacoSuggestionAuthRouter = require('./routes/MonacoSuggestionAuthRoute.js');
+
 
 const authMiddleware = require('./middleware/authMiddleware.js');
 
@@ -43,7 +48,7 @@ const app = express();
 //middleware
 //https://expressjs.com/en/guide/writing-middleware.html
 let corsOptions = {
-    origin: [`https://localhost:${dbconfig.httpPort}`, `https://localhost:${dbconfig.httpsPort}`],
+    origin: [`https://portal.kliknetezde.cz`, `https://portal.kliknetezde.cz:${dbconfig.httpPort}`, `https://portal.kliknetezde.cz:${dbconfig.httpsPort}`],
     optionsSuccessStatus: 200
 }
 
@@ -84,6 +89,12 @@ app.use('/api/portalMenuUnAuth', portalMenuUnAuthRouter);
 
 app.use('/api/emailerAuth', authMiddleware, emailerAuthRouter);
 app.use('/api/emailerUnAuth', emailerUnAuthRouter);
+
+app.use('/api/mixedEnumAuth', authMiddleware, mixedEnumAuthRouter);
+app.use('/api/mixedEnumUnAuth', mixedEnumUnAuthRouter);
+
+app.use('/api/monacoSuggestionAuth', authMiddleware, monacoSuggestionAuthRouter);
+app.use('/api/monacoSuggestionUnAuth', monacoSuggestionUnAuthRouter);
 
 
 //Static Files
