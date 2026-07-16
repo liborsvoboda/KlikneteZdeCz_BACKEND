@@ -1,0 +1,33 @@
+﻿{
+  "name": "KlikneteZdeCzAPI",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "6.0.0",
+    "body-parser": "2.2.2",
+    "cookie-parser": "1.4.7",
+    "cors": "2.8.6",
+    "dotenv": "17.4.2",
+    "express": "5.2.1",
+    "joi": "18.2.1",
+    "joi-route-to-swagger": "5.0.3",
+    "jsonwebtoken": "9.0.3",
+    "mysql2": "3.22.3",
+    "nodemailer": "8.0.7",
+    "sequelize": "5.22.5",
+    "swagger-jsdoc": "6.2.8",
+    "swagger-ui-express": "5.0.1"
+  },
+  "devDependencies": {
+    "eslint": "^10.4.0",
+    "nodemon": "3.1.14",
+    "sequelize-cli": "6.6.5"
+  }
+}
