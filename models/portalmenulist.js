@@ -26,6 +26,7 @@ module.exports = (sequelize, DataTypes) => {
         HtmlContent: DataTypes.STRING,
         JsContent: DataTypes.STRING,
         CssContent: DataTypes.STRING,
+        MdContent: DataTypes.STRING,
         AccessRoleWrite: DataTypes.STRING(1024),
         AccessUserWrite: DataTypes.STRING(4096),
         AccessRoleRead: DataTypes.STRING(1024),

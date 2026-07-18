@@ -5,7 +5,7 @@ const router = require('express').Router();
 
 /**
  * @swagger
- * /api/portalMenuAuth/addPortalMenu:
+ * /api/portalMenuAuth/addOrUpdatePortalMenu:
  *  post:
  *      summary: Creates a portalMenu
  *      requestBody:
@@ -19,8 +19,8 @@ const router = require('express').Router();
  *                          - MenuType
  *                          - Sequence
  *                          - Name
- *                          - AllowedRoles
- *                          - AllowedUsers
+ *                          - AllowedRolesWrite
+ *                          - AllowedRolesRead
  *                          - UserId
  *                      properties:
  *                          ParentGuid:
@@ -52,8 +52,31 @@ const router = require('express').Router();
  *              desription: Created
  * 
 */
-router.post('/addPortalMenu', portalMenuController.addPortalMenu)
+router.post('/addOrUpdatePortalMenu', portalMenuController.addOrUpdatePortalMenu)
 
+/**
+ * @swagger
+ * /api/portalMenuAuth/updatePortalMenuMd:
+ *  post:
+ *      summary: Creates a portalMenu
+ *      requestBody:
+ *          required: true
+ *          content:
+ *              application/json:
+ *                  schema:
+ *                      type: object
+ *                      properties:
+ *                          ParentGuid:
+ *                          Guid:
+ *                              type: string
+ *                          MdContent:
+ *                              type: string
+ *      responses:
+ *          '201':
+ *              desription: Created
+ * 
+*/
+router.post('/updatePortalMenuMd', portalMenuController.updatePortalMenuMd)
 
 /**
  * @swagger
@@ -94,9 +117,9 @@ router.put('/:Guid', portalMenuController.updatePortalMenu)
  *      summary: Use to delete an portalMenu
  *      parameters:
  *           - in: path
- *             name: Id
+ *             name: Guid
  *             schema:
- *               type: integer
+ *               type: string
  *               required: true
  *      content: application/json
  *      responses:

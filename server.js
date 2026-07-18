@@ -25,7 +25,8 @@ const errorController = require('./controllers/ErrorController');
 
 const userAuthRouter = require('./routes/UserAuthRoute.js');
 const userUnAuthRouter = require('./routes/UserUnAuthRoute.js');
-const roleRouter = require('./routes/RoleRoute.js');
+const roleAuthRouter = require('./routes/RoleAuthRoute.js');
+const roleUnAuthRouter = require('./routes/RoleUnAuthRoute.js');
 const errorAuthRouter = require('./routes/ErrorAuthRoute.js');
 const errorUnAuthRouter = require('./routes/ErrorUnAuthRoute.js');
 const portalMenuAuthRouter = require('./routes/PortalMenuAuthRoute.js');
@@ -36,10 +37,22 @@ const mixedEnumUnAuthRouter = require('./routes/MixedEnumUnAuthRoute.js');
 const mixedEnumAuthRouter = require('./routes/MixedEnumAuthRoute.js');
 const monacoSuggestionUnAuthRouter = require('./routes/MonacoSuggestionUnAuthRoute.js');
 const monacoSuggestionAuthRouter = require('./routes/MonacoSuggestionAuthRoute.js');
+const settingUnAuthRouter = require('./routes/SettingUnAuthRoute.js');
+const settingAuthRouter = require('./routes/SettingAuthRoute.js');
+const onlineToolUnAuthRouter = require('./routes/OnlineToolUnAuthRoute.js');
+const onlineToolAuthRouter = require('./routes/OnlineToolAuthRoute.js');
+const favoriteUnAuthRouter = require('./routes/FavoriteUnAuthRoute.js');
+const favoriteAuthRouter = require('./routes/FavoriteAuthRoute.js');
+const userSettingAuthRouter = require('./routes/UserSettingAuthRoute.js');
+const blogUnAuthRouter = require('./routes/BlogUnAuthRoute.js');
+const questionAuthRouter = require('./routes/QuestionAuthRoute.js');
+
 
 
 const authMiddleware = require('./middleware/authMiddleware.js');
-
+const authAdminMiddleware = require('./middleware/authAdminMiddleware.js');
+const authDeveloperMiddleware = require('./middleware/authDeveloperMiddleware.js');
+const authDistributorMiddleware = require('./middleware/authDistributorMiddleware.js');
 
 const app = express();
 
@@ -76,26 +89,40 @@ app.use(async (err, req, res, next) => {
 
 
 //routers
-app.use('/api/userAuth', authMiddleware, userAuthRouter);
+app.use('/api/userAuth', authAdminMiddleware, userAuthRouter);
 app.use('/api/userUnAuth', userUnAuthRouter);
 
-app.use('/api/role', authMiddleware, roleRouter);
+app.use('/api/roleAuth', authAdminMiddleware, roleAuthRouter);
+app.use('/api/roleUnAuth', roleUnAuthRouter);
 
 app.use('/api/errorAuth', authMiddleware, errorAuthRouter);
 app.use('/api/errorUnAuth', errorUnAuthRouter);
 
-app.use('/api/portalMenuAuth', authMiddleware, portalMenuAuthRouter);
+app.use('/api/portalMenuAuth', authDeveloperMiddleware, portalMenuAuthRouter);
 app.use('/api/portalMenuUnAuth', portalMenuUnAuthRouter);
 
 app.use('/api/emailerAuth', authMiddleware, emailerAuthRouter);
 app.use('/api/emailerUnAuth', emailerUnAuthRouter);
 
-app.use('/api/mixedEnumAuth', authMiddleware, mixedEnumAuthRouter);
+app.use('/api/mixedEnumAuth', authAdminMiddleware, mixedEnumAuthRouter);
 app.use('/api/mixedEnumUnAuth', mixedEnumUnAuthRouter);
 
-app.use('/api/monacoSuggestionAuth', authMiddleware, monacoSuggestionAuthRouter);
+app.use('/api/monacoSuggestionAuth', authDeveloperMiddleware, monacoSuggestionAuthRouter);
 app.use('/api/monacoSuggestionUnAuth', monacoSuggestionUnAuthRouter);
 
+app.use('/api/settingAuth', authAdminMiddleware, settingAuthRouter);
+app.use('/api/settingUnAuth', settingUnAuthRouter);
+
+app.use('/api/onlineToolAuth', authDeveloperMiddleware, onlineToolAuthRouter);
+app.use('/api/onlineToolUnAuth', onlineToolUnAuthRouter);
+
+app.use('/api/favoriteAuth', authMiddleware, favoriteAuthRouter);
+app.use('/api/favoriteUnAuth', favoriteUnAuthRouter);
+
+app.use('/api/userSettingAuth', authMiddleware, userSettingAuthRouter);
+app.use('/api/blogUnAuth', blogUnAuthRouter);
+
+app.use('/api/questionAuth', authMiddleware, questionAuthRouter);
 
 //Static Files
  app.use('/static/', function (req, res, next) {

@@ -8,7 +8,7 @@ module.exports = swaggerOptions = {
             title: 'KlikneteZde.Cz API',
             summary: "KlikneteZde.Cz API Manager",
             version: '1.0.0',
-            description: 'NodeJS Api for Web Server KlikneteZde.Cz',
+            description: 'NodeJS Api Web Server KlikneteZde.Cz',
             termsOfService: "https://example.com/terms/",
             contact: {
                 name: 'Libor Svoboda',
@@ -35,7 +35,8 @@ module.exports = swaggerOptions = {
         security: [{ bearerAuth: [] }]
     },
     apis: [
-        './routes/RoleRoute.js',
+        './routes/RoleAuthRoute.js',
+        './routes/RoleUnAuthRoute.js',
 
         './routes/UserAuthRoute.js',
         './routes/UserUnAuthRoute.js',
@@ -54,5 +55,19 @@ module.exports = swaggerOptions = {
 
         './routes/MonacoSuggestionAuthRoute.js',
         './routes/MonacoSuggestionUnAuthRoute.js',
+
+        './routes/SettingAuthRoute.js',
+        './routes/SettingUnAuthRoute.js',
+
+        './routes/OnlineToolAuthRoute.js',
+        './routes/OnlineToolUnAuthRoute.js',
+
+        './routes/FavoriteAuthRoute.js',
+        './routes/FavoriteUnAuthRoute.js',
+
+        './routes/UserSettingAuthRoute.js',
+        './routes/BlogUnAuthRoute.js',
+
+        './routes/QuestionAuthRoute.js',
     ]
 }

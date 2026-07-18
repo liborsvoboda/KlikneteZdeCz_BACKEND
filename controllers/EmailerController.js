@@ -13,7 +13,7 @@ const EmailerList = db.EmailerList;
 
 
 const addEmailer = async (req, res) => {
-    const email = {
+    const record = {
         From: dbconfig.emailSender,
         To: req.body.To,
         ReplyTo: req.body.ReplyTo == undefined ? null : req.body.ReplyTo,
@@ -21,7 +21,7 @@ const addEmailer = async (req, res) => {
         HtmlContent: req.body.HtmlContent,
     }
 
-    const emailer = await EmailerList.create(email);
+    const result = await EmailerList.create(record);
 
     var mailOptions = {
         from: dbconfig.emailSender,
@@ -39,36 +39,37 @@ const addEmailer = async (req, res) => {
         console.log("Message sent: %s", info.messageId);
         return;
     });
-    res.status(200).send(emailer);
+    res.status(200).send(result);
 }
 
 
 const getEmailer = async (req, res) => {
     const { page, size } = req.query;
     const { limit, offset } = commonHelper.getPagination(page, size);
-    const emails = await EmailerList.findAndCountAll({ limit, offset });
-    res.status(200).send(emails);
+    const result = await EmailerList.findAndCountAll({ limit, offset });
+    res.status(200).send(result);
 }
 
 
 const getOneEmailer = async (req, res) => {
-    const email = await EmailerList.findOne({ where: { Id: req.query.Id } });
-    if (!email) {
+    const result = await EmailerList.findOne({ where: { Id: req.query.Id } });
+    if (!result) {
         res.status(400).send('Error not present');
+    } else {
+        res.status(200).send(result);
     }
-    res.status(200).send(email);
 }
 
 
 const updateEmailer = async (req, res) => {
-    const email = await EmailerList.update(req.body, { where: { Id: req.query.Id } });
-    res.status(200).send(email);
+    const result = await EmailerList.update(req.body, { where: { Id: req.query.Id } });
+    res.status(200).send(result);
 }
 
 
 const deleteEmailer = async (req, res) => {
-    const email = await EmailerList.destroy({ where: { Id: req.params.Id } });
-    //if (email == 0) { res.status(400).send('Error not present'); }
+    const result = await EmailerList.destroy({ where: { Id: req.params.Id } });
+    //if (result == 0) { res.status(400).send('Error not present'); }
     res.status(200).send('Error is deleted');
 }
 

@@ -8,41 +8,43 @@ const ErrorList = db.ErrorList
 
 
 const addError = async (req, res) => {
-    const err = {
+    const record = {
         Route: req.originalUrl,
         ErrorMessage: req.body.ErrorMessage
     }
-    const error = await ErrorList.create(err)
-    res.status(200).send(error)
+    const result = await ErrorList.create(record)
+    res.status(200).send(result)
 }
 
 
 const getError = async (req, res) => {
     const { page, size } = req.query
     const { limit, offset } = commonHelper.getPagination(page, size)
-    const errors = await ErrorList.findAndCountAll({ limit, offset })
-    res.status(200).send(errors)
+    const result = await ErrorList.findAndCountAll({ limit, offset })
+    res.status(200).send(result)
 }
 
 
 const getOneError = async (req, res) => {
-    const error = await ErrorList.findOne({ where: {Id: req.query.Id } })
-    if (!error) {
+    const result = await ErrorList.findOne({ where: {Id: req.query.Id } })
+    if (!result) {
         res.status(400).send('Error not present')
+    } else {
+        res.status(200).send(result)
     }
-    res.status(200).send(error)
+    
 }
 
 
 const updateError = async (req, res) => {
-    const error = await ErrorList.update(req.body, { where: { Id: req.query.Id }})
-    res.status(200).send(error)
+    const result = await ErrorList.update(req.body, { where: { Id: req.query.Id }})
+    res.status(200).send(result)
 }
 
 
 const deleteError = async (req, res) => {
-    const error = await ErrorList.destroy({ where: { Id: req.params.Id } })
-    //if (error == 0) { res.status(400).send('Error not present') }
+    const result = await ErrorList.destroy({ where: { Id: req.params.Id } })
+    //if (result == 0) { res.status(400).send('Error not present') }
     res.status(200).send('Error is deleted')
 }
 

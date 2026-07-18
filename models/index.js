@@ -42,14 +42,19 @@ db.Sequelize = sequelize;
 db.sequelize = sequelize;
 
 
-//WARNING WRITE require lowerCase file name
-db.UserList = require('./userlist')(sequelize, DataTypes);
-db.RoleList = require('./rolelist')(sequelize, DataTypes);
-db.ErrorList = require('./errorlist')(sequelize, DataTypes);
-db.PortalMenuList = require('./portalmenulist')(sequelize, DataTypes);
-db.EmailerList = require('./emailerlist')(sequelize, DataTypes);
-db.MixedEnumList = require('./mixedenumlist')(sequelize, DataTypes);
-db.MonacoSuggestionList = require('./monacosuggestionlist')(sequelize, DataTypes);
+db.UserList = require('./UserList')(sequelize, DataTypes);
+db.RoleList = require('./RoleList')(sequelize, DataTypes);
+db.ErrorList = require('./ErrorList')(sequelize, DataTypes);
+db.PortalMenuList = require('./PortalMenuList')(sequelize, DataTypes);
+db.EmailerList = require('./EmailerList')(sequelize, DataTypes);
+db.MixedEnumList = require('./MixedEnumList')(sequelize, DataTypes);
+db.MonacoSuggestionList = require('./MonacoSuggestionList')(sequelize, DataTypes);
+db.SettingList = require('./SettingList')(sequelize, DataTypes);
+db.OnlineToolList = require('./OnlineToolList')(sequelize, DataTypes);
+db.FavoriteList = require('./FavoriteList')(sequelize, DataTypes);
+db.UserSettingList = require('./UserSettingList')(sequelize, DataTypes);
+db.BlogList = require('./BlogList')(sequelize, DataTypes);
+db.QuestionList = require('./QuestionList')(sequelize, DataTypes);
 
 
 //Migration 

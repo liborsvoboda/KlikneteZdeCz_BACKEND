@@ -8,7 +8,7 @@ const MixedEnumList = db.MixedEnumList
 
 
 const addMixedEnum = async (req, res) => {
-    const err = {
+    const record = {
         ItemsGroup: req.body.ItemsGroup,
         Name: req.body.Name,
         Description: req.body.Description != undefined ? req.body.Description : null,
@@ -16,37 +16,38 @@ const addMixedEnum = async (req, res) => {
         Active: req.body.Active != undefined ? req.body.Active : 1,
         UserId: 1
     }
-    const mixedEnum = await MixedEnumList.create(err)
-    res.status(200).send(mixedEnum)
+    const result = await MixedEnumList.create(record)
+    res.status(200).send(result)
 }
 
 
 const getMixedEnum = async (req, res) => {
     const { page, size } = req.query
     const { limit, offset } = commonHelper.getPagination(page, size)
-    const mixedEnums = await MixedEnumList.findAndCountAll({ limit, offset })
-    res.status(200).send(mixedEnums)
+    const result = await MixedEnumList.findAndCountAll({ limit, offset })
+    res.status(200).send(result)
 }
 
 
 const getOneMixedEnum = async (req, res) => {
-    const mixedEnum = await MixedEnumList.findOne({ where: {Id: req.query.Id } })
-    if (!mixedEnum) {
+    const result = await MixedEnumList.findOne({ where: {Id: req.query.Id } })
+    if (!result) {
         res.status(400).send('MixedEnum not present')
+    } else {
+        res.status(200).send(result)
     }
-    res.status(200).send(mixedEnum)
 }
 
 
 const updateMixedEnum = async (req, res) => {
-    const mixedEnum = await MixedEnumList.update(req.body, { where: { Id: req.query.Id }})
-    res.status(200).send(mixedEnum)
+    const result = await MixedEnumList.update(req.body, { where: { Id: req.query.Id }})
+    res.status(200).send(result)
 }
 
 
 const deleteMixedEnum = async (req, res) => {
-    const mixedEnum = await MixedEnumList.destroy({ where: { Id: req.params.Id } })
-    //if (mixedEnum == 0) { res.status(400).send('Error not present') }
+    const result = await MixedEnumList.destroy({ where: { Id: req.params.Id } })
+    //if (result == 0) { res.status(400).send('Error not present') }
     res.status(200).send('MixedEnum is deleted')
 }
 

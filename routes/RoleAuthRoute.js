@@ -7,7 +7,7 @@ const router = require('express').Router();
 //https://swagger.io/docs/specification/v3_0/describing-parameters/
 /**
  * @swagger
- * /api/role/addRole:
+ * /api/roleAuth/addRole:
  *  post:
  *      summary: Creates a role
  *      requestBody:
@@ -32,53 +32,7 @@ router.post('/addRole', roleController.addRole)
 
 /**
  * @swagger
- * /api/role/getRole:
- *  get:
- *    security: 
- *      - basicAuth: []
- *      - bearerAuth: []
- *    summary: Use to request all roles
- *    content: 
- *          - application/json
- *    responses:
- *      '200':
- *          description: A successful response
- *          content: 
- *              application/json:
- *                  schema:
- *                      type: array
- *      '401': 
- *          description: Unauthorized
- *          content: 
- *              application/json:
- *                 schema: 
- *                   type: array
- */
-
-router.get('/getRole', roleController.getRole)
-
-/**
- * @swagger
- * /api/role/{Id}:
- *  get:
- *     summary: Use to fetch one role by id
- *     parameters:
- *          - in: query
- *            name: Id
- *            schema:
- *              type: integer
- *              required: true
- *     content: application/json
- *     responses:
- *          'default':
- *               description: A successful response
- */
-
-router.get('/:Id', roleController.getOneRole)
-
-/**
- * @swagger
- * /api/role/{Id}:
+ * /api/roleAuth/{Id}:
  *  put:
  *      summary: Update an role
  *      parameters:
@@ -108,7 +62,7 @@ router.put('/:Id', roleController.updateRole)
 
 /**
  * @swagger
- * /api/role/{Id}:
+ * /api/roleAuth/{Id}:
  *  delete:
  *      summary: Use to delete an role
  *      parameters:

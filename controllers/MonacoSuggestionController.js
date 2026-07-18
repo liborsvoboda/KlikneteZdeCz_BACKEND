@@ -8,43 +8,44 @@ const MonacoSuggestionList = db.MonacoSuggestionList
 
 
 const addMonacoSuggestion = async (req, res) => {
-    const err = {
+    const record = {
         ItemsGroup: req.body.ItemsGroup,
         Name: req.body.Name,
         Description: req.body.Description != undefined ? req.body.Description : null,
         UserId: 1
     }
-    const monacoSuggestion = await MonacoSuggestionList.create(err)
-    res.status(200).send(monacoSuggestion)
+    const result = await MonacoSuggestionList.create(record)
+    res.status(200).send(result)
 }
 
 
 const getMonacoSuggestion = async (req, res) => {
     const { page, size } = req.query
     const { limit, offset } = commonHelper.getPagination(page, size)
-    const monacoSuggestion = await MonacoSuggestionList.findAndCountAll({ limit, offset })
-    res.status(200).send(monacoSuggestion)
+    const result = await MonacoSuggestionList.findAndCountAll({ limit, offset })
+    res.status(200).send(result)
 }
 
 
 const getOneMonacoSuggestion = async (req, res) => {
-    const monacoSuggestion = await MonacoSuggestionList.findOne({ where: {Id: req.query.Id } })
-    if (!monacoSuggestion) {
+    const result = await MonacoSuggestionList.findOne({ where: {Id: req.query.Id } })
+    if (!result) {
         res.status(400).send('MonacoSuggestion not present')
+    } else {
+        res.status(200).send(result)
     }
-    res.status(200).send(monacoSuggestion)
 }
 
 
 const updateMonacoSuggestion = async (req, res) => {
-    const monacoSuggestion = await MonacoSuggestionList.update(req.body, { where: { Id: req.query.Id }})
-    res.status(200).send(monacoSuggestion)
+    const result = await MonacoSuggestionList.update(req.body, { where: { Id: req.query.Id }})
+    res.status(200).send(result)
 }
 
 
 const deleteMonacoSuggestion = async (req, res) => {
-    const monacoSuggestion = await MonacoSuggestionList.destroy({ where: { Id: req.params.Id } })
-    //if (monacoSuggestion == 0) { res.status(400).send('Error not present') }
+    const result = await MonacoSuggestionList.destroy({ where: { Id: req.params.Id } })
+    //if (result == 0) { res.status(400).send('Error not present') }
     res.status(200).send('MonacoSuggestion is deleted')
 }
 

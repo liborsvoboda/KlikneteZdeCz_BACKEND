@@ -12,13 +12,12 @@
         idle: 10000
     },
     secret: "cf27063640a3f1aa067eecd3ae2025ae377bd2cf",
-    port: 3000,
     httpPort: 3000,
     httpsPort: 3003,
     email: {
         host: "mail.kliknetezde.cz",
-        port: 25,
-        secure: false,
+        port: 465,
+        secure: true,
         auth: {
             user: "backend@kliknetezde.cz",
             pass: "Password2026"
@@ -31,5 +30,5 @@
         maxConnections: 5,
         maxMessages: 100
     },
-    emailSender:"web@kliknetezde.cz"
+    emailSender:"Portal@KlikneteZde.Cz"
 }
