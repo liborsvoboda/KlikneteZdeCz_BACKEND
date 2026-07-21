@@ -4,14 +4,17 @@ const  commonHelper  = require('../helper/common')
 
 
 // create main Model
-const RoleList = db.RoleList
-
+const RoleList = db.RoleList;
+const UserList = db.UserList;
 
 const addRole = async (req, res) => {
+    const token = req.header('Authorization');
+    const user = await UserList.findOne({ where: { Token: token.split(" ")[1] } });
+
     const record = {
         Name: req.body.Name,
         Description: req.body.Description,
-        UserId: 1
+        UserId: user.Id
     }
     const result = await RoleList.create(record)
     res.status(200).send(result)

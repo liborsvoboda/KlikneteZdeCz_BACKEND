@@ -14,7 +14,7 @@ const EmailerList = db.EmailerList;
 
 const addEmailer = async (req, res) => {
     const record = {
-        From: dbconfig.emailSender,
+        From: req.body.From == undefined ? dbconfig.emailSender : req.body.From,
         To: req.body.To,
         ReplyTo: req.body.ReplyTo == undefined ? null : req.body.ReplyTo,
         Subject: req.body.Subject,

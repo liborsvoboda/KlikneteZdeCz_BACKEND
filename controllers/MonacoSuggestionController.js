@@ -5,14 +5,17 @@ const  commonHelper  = require('../helper/common')
 
 // create main Model
 const MonacoSuggestionList = db.MonacoSuggestionList
-
+const UserList = db.UserList;
 
 const addMonacoSuggestion = async (req, res) => {
+    const token = req.header('Authorization');
+    const user = await UserList.findOne({ where: { Token: token.split(" ")[1] } });
+
     const record = {
         ItemsGroup: req.body.ItemsGroup,
         Name: req.body.Name,
         Description: req.body.Description != undefined ? req.body.Description : null,
-        UserId: 1
+        UserId: user.Id
     }
     const result = await MonacoSuggestionList.create(record)
     res.status(200).send(result)

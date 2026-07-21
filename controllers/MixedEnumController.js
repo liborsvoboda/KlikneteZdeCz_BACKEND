@@ -5,16 +5,19 @@ const  commonHelper  = require('../helper/common')
 
 // create main Model
 const MixedEnumList = db.MixedEnumList
-
+const UserList = db.UserList;
 
 const addMixedEnum = async (req, res) => {
+    const token = req.header('Authorization');
+    const user = await UserList.findOne({ where: { Token: token.split(" ")[1] } });
+
     const record = {
         ItemsGroup: req.body.ItemsGroup,
         Name: req.body.Name,
         Description: req.body.Description != undefined ? req.body.Description : null,
         MdContent: req.body.MdContent != undefined ? req.body.MdContent : null,
         Active: req.body.Active != undefined ? req.body.Active : 1,
-        UserId: 1
+        UserId: user.Id
     }
     const result = await MixedEnumList.create(record)
     res.status(200).send(result)

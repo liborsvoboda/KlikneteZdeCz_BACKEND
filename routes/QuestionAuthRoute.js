@@ -28,6 +28,31 @@ const router = require('express').Router();
 */
 router.post('/addQuestion', questionController.addQuestion)
 
+
+/**
+ * @swagger
+ * /api/questionAuth/setQuestionResponse:
+ *  post:
+ *      summary: Response a question
+ *      requestBody:
+ *          required: true
+ *          content:
+ *              application/json:
+ *                  schema:
+ *                      type: object
+ *                      properties:
+ *                          Id:
+ *                              type: integer
+ *                          Response:
+ *                              type: string
+ *      responses:
+ *          '201':
+ *              desription: Response
+ * 
+*/
+router.post('/setQuestionResponse', questionController.setQuestionResponse)
+
+
 /**
  * @swagger
  * /api/questionAuth/{Id}:

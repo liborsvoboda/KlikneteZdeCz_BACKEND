@@ -4,10 +4,13 @@ const  commonHelper  = require('../helper/common')
 
 
 // create main Model
-const SettingList = db.SettingList
-
+const SettingList = db.SettingList;
+const UserList = db.UserList;
 
 const addSetting = async (req, res) => {
+    const token = req.header('Authorization');
+    const user = await UserList.findOne({ where: { Token: token.split(" ")[1] } });
+
     const record = {
         InheritedServerParamType: req.body.InheritedServerParamType,
         InheritedDataType: req.body.InheritedDataType,
@@ -15,7 +18,7 @@ const addSetting = async (req, res) => {
         Key: req.body.Key,
         Value: req.body.Value,
         Description: req.body.Description != undefined ? req.body.Description : null,
-        UserId: 1
+        UserId: user.Id
     }
     const result = await SettingList.create(record)
     res.status(200).send(result)

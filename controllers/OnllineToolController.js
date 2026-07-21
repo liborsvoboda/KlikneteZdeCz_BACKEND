@@ -5,9 +5,12 @@ const  commonHelper  = require('../helper/common')
 
 // create main Model
 const OnlineToolList = db.OnlineToolList
-
+const UserList = db.UserList;
 
 const addOnlineTool = async (req, res) => {
+    const token = req.header('Authorization');
+    const user = await UserList.findOne({ where: { Token: token.split(" ")[1] } });
+
     const record = {
         MenuGroup: req.body.MenuGroup,
         MenuName: req.body.MenuName,
@@ -15,7 +18,7 @@ const addOnlineTool = async (req, res) => {
         MenuUrl: req.body.MenuUrl,
         MenuNewWindow: req.body.MenuNewWindow,
         Description: req.body.Description != undefined ? req.body.Description : null,
-        UserId: 1
+        UserId: user.Id
     }
     const result = await OnlineToolList.create(record)
     res.status(200).send(result)

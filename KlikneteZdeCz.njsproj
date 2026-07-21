@@ -29,6 +29,7 @@
     <DebugSymbols>true</DebugSymbols>
   </PropertyGroup>
   <ItemGroup>
+    <Content Include=".gitignore" />
     <Content Include="config\config.js" />
     <Content Include="config\DatabaseScript.sql" />
     <Content Include="config\swagger.js" />

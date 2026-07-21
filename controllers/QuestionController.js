@@ -11,8 +11,6 @@ const addQuestion = async (req, res) => {
     const token = req.header('Authorization');
     const user = await UserList.findOne({ where: { Token: token.split(" ")[1] } });
 
-    console.log("BODY", req.body);
-
     const record = {
         MenuName: req.body.MenuName,
         Question: req.body.Question,
@@ -23,6 +21,20 @@ const addQuestion = async (req, res) => {
     res.status(200).send(result)
 }
 
+
+const setQuestionResponse = async (req, res) => {
+    const token = req.header('Authorization');
+    const user = await UserList.findOne({ where: { Token: token.split(" ")[1] } });
+
+    let result = [];
+    if (user.RoleName == "admin") {
+        let record = {
+            Response: req.body.Response
+        }
+        result = await QuestionList.update(record, { where: { Id: req.body.Id } });
+    }
+    res.status(200).send(result);
+}
 
 const getQuestion = async (req, res) => {
     const token = req.header('Authorization');
@@ -71,6 +83,7 @@ const deleteQuestion = async (req, res) => {
 
 module.exports = {
     addQuestion,
+    setQuestionResponse,
     getQuestion,
     getQuestionForResponse,
     getOneQuestion,
